@@ -118,12 +118,50 @@ def get_numeric_descriptor_columns(
     return descriptor_columns
 
 
+# def remove_zero_variance_train_only(
+#     X_train: pd.DataFrame,
+#     feature_columns: List[str],
+# ) -> Tuple[List[str], List[str]]:
+#     """
+#     Detect zero-variance columns using training data only.
+
+#     Parameters
+#     ----------
+#     X_train:
+#         Training descriptor dataframe.
+#     feature_columns:
+#         Candidate descriptor columns.
+
+#     Returns
+#     -------
+#     Tuple[List[str], List[str]]
+#         selected_columns, removed_columns
+#     """
+#     variances = X_train[feature_columns].var(axis=0, ddof=0)
+
+#     removed_columns = variances[variances == 0.0].index.tolist()
+#     selected_columns = [col for col in feature_columns if col not in removed_columns]
+
+#     logger.info("Zero-variance filtering completed.")
+#     logger.info("Initial feature count: %d", len(feature_columns))
+#     logger.info("Removed zero-variance columns: %d", len(removed_columns))
+#     logger.info("Selected feature count: %d", len(selected_columns))
+
+#     if removed_columns:
+#         logger.info("Removed columns: %s", removed_columns)
+
+#     return selected_columns, removed_columns
+
+
 def remove_zero_variance_train_only(
     X_train: pd.DataFrame,
     feature_columns: List[str],
 ) -> Tuple[List[str], List[str]]:
     """
     Detect zero-variance columns using training data only.
+
+    This implementation avoids variance computation to prevent numerical
+    overflow when raw descriptor values contain extremely large magnitudes.
 
     Parameters
     ----------
@@ -137,13 +175,19 @@ def remove_zero_variance_train_only(
     Tuple[List[str], List[str]]
         selected_columns, removed_columns
     """
-    variances = X_train[feature_columns].var(axis=0, ddof=0)
+    if not feature_columns:
+        raise ValueError("feature_columns is empty. Cannot apply zero-variance filtering.")
 
-    removed_columns = variances[variances == 0.0].index.tolist()
+    logger.info("Starting zero-variance filtering using unique-value counts.")
+    logger.info("Initial feature count: %d", len(feature_columns))
+
+    # Use nunique instead of variance to avoid overflow with very large raw values.
+    unique_counts = X_train[feature_columns].nunique(dropna=False)
+
+    removed_columns = unique_counts[unique_counts <= 1].index.tolist()
     selected_columns = [col for col in feature_columns if col not in removed_columns]
 
     logger.info("Zero-variance filtering completed.")
-    logger.info("Initial feature count: %d", len(feature_columns))
     logger.info("Removed zero-variance columns: %d", len(removed_columns))
     logger.info("Selected feature count: %d", len(selected_columns))
 
@@ -151,7 +195,6 @@ def remove_zero_variance_train_only(
         logger.info("Removed columns: %s", removed_columns)
 
     return selected_columns, removed_columns
-
 
 def fit_preprocessor(
     X_train_raw: pd.DataFrame,

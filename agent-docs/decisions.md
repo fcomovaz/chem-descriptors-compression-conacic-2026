@@ -4,8 +4,8 @@
 
 - Use only one endpoint for the CONACIC paper: Absorption_Solubility_AqSolDB.
 - Treat the task as regression.
-- Use RMSE as the primary metric.
-- Use MAE and R² as secondary metrics.
+- Use RMSE as the primary metric, controlled by `PRIMARY_METRIC` in `src/config/experiment_config.py`.
+- Use MAE and R² as secondary metrics, controlled by `METRICS` in `src/config/experiment_config.py`.
 - Include runtime metrics.
 
 ## Experimental Decisions
@@ -34,3 +34,7 @@
 - Friedman/Nemenyi is not mandatory for the conference version.
 - It may be implemented later for the extended JCR version.
 
+## Modeling and Evaluation Decisions
+
+- XGBoost training utilities are decoupled from IO operations; they do not save artifacts (models, predictions, configs) directly. This keeps the modules reusable across different pipelines.
+- Evaluation metrics are configured globally via `src/config/experiment_config.py`. The modeling logic dynamically resolves metrics at runtime based on these configuration keys.

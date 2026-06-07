@@ -2,48 +2,18 @@
 
 ## Current Status
 
-Project structure has been created.
-
-Implemented baseline files:
-
-- src/config/paths.py
-- src/config/experiment_config.py
-- src/data/preprocessing.py
-- src/data/load_data.py
-- src/data/select_endpoint.py
-- src/data/split_data.py
-- src/data/__init__.py
-
-## Git Progress
-
-Recent commits:
-
-- 1576942 __init__ file created
-- 52d012a select endpoint file
-- 25075aa split data file
-- f018bed load data file created
-- 7d0b696 added initial preprocessing
-- 84ab01f initial experiment conditions
-- 666e9c3 global paths added - folder agnostic
-
-## Research Scope
-
-Conference scope:
-
-- Original descriptors
-- PCA
-- UMAP
-- Autoencoder
-
-Extended scope:
-
-- TruncatedSVD
-- VAE
-- Transformer Autoencoder
-- Multiple endpoints
-- Friedman/Nemenyi statistical analysis
+- Implemented baseline configuration and data preprocessing pipeline.
+- Implemented the shared utility layer (`src/utils/`):
+  - Console and file logging configuration with duplicate handler prevention.
+  - Context manager `Timer` class for runtime tracking.
+  - Safe IO utilities for JSON, CSV, Pickle, and Joblib files.
+  - Centralized run registry system to generate IDs and append to global experiment CSV logs.
+  - Seeding utilities for reproducible runs.
+- Implemented the modeling layer (`src/modeling/`):
+  - Standard regression evaluation metrics (`rmse`, `evaluate_regression`, `summarize_metrics`, `metrics_to_dataframe`).
+  - Reusable XGBoost regressor wrappers (`create_xgboost_regressor`, `train_xgboost_regressor`, `predict_regression`, `train_predict_evaluate`).
+  - All experiment parameters (endpoint names, seeds, XGBoost hyperparameters) are read directly from `src/config/experiment_config.py`.
 
 ## Next Step
 
-Implement shared utilities before implementing experiment run scripts.
-
+Implement the dimensionality reduction base interface (`src/dimensionality_reduction/base.py`) to serve as a baseline structure for PCA, UMAP, and Autoencoder methods.

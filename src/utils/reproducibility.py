@@ -35,12 +35,14 @@ def set_seeds(seed: int = 42) -> None:
 
     # 4. TensorFlow random seed if installed
     try:
-        import tensorflow as tf
-
-        tf.random.set_seed(seed)
+        os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"  # Suppress TensorFlow warnings
         # Optional deterministic ops configurations
         os.environ["TF_DETERMINISTIC_OPS"] = "1"
         os.environ["TF_CUDNN_DETERMINISTIC"] = "1"
+        
+        import tensorflow as tf
+
+        tf.random.set_seed(seed)
         logger.info("TensorFlow random seed and deterministic flags set.")
     except ImportError:
         logger.debug("TensorFlow not found. Skipping TensorFlow seed setting.")

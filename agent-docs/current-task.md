@@ -2,21 +2,17 @@
 
 ## Status
 
-Completed: Implementation of the dimensionality reduction base utilities (`src/dimensionality_reduction/base.py`).
+Ready to implement the first end-to-end experiment script: `src/dimensionality_reduction/original_run.py`.
 
-## Completed Task Details
+## Next Task: Original Baseline Run Script
 
-Implemented the following dimensionality reduction base functions:
-- [base.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/base.py): Helper functions (`validate_n_components`, `get_compression_ratio`, `get_compression_percentage`, `build_representation_name`, `embedding_to_dataframe`, `validate_embedding_shape`, `build_dr_metadata`).
-- [__init__.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/__init__.py): Exposed all public utility functions.
-
-All relevant experimental configurations, such as the dimensionality grid (`N_COMPONENTS_GRID`), are read from and controlled dynamically by [experiment_config.py](file:///d:/Publications/2025-05-CCE/code/src/config/experiment_config.py).
-
-## Next Recommended Task
-
-Implement `src/dimensionality_reduction/original_run.py`.
+Implement the runnable script [original_run.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/original_run.py).
 
 ### Objectives
 
-- Create the script for generating predictions using the original uncompressed RDKit molecular descriptors as a baseline representation.
-- Ensure cross-validation split loops and XGBoost models are evaluated and stored.
+- Create the main entry point to evaluate XGBoost on the preprocessed original descriptor space.
+- No dimensionality reduction is performed.
+- Standard cross-validation folds loop should be executed sequentially, avoiding any data leakage.
+- All experiment config parameters (endpoint columns, cross-validation parameters, evaluation metrics, random seeds, models hyperparameters) must be dynamically read from [experiment_config.py](file:///d:/Publications/2025-05-CCE/code/src/config/experiment_config.py).
+- Paths must be resolved using [paths.py](file:///d:/Publications/2025-05-CCE/code/src/config/paths.py).
+- Save metrics, configs, metadata and logging outputs under `outputs/runs/<run_id>/` and register the run using `src/utils/run_registry.py`.

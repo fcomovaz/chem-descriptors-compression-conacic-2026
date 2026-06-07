@@ -4,14 +4,15 @@ This repository contains a reproducible research pipeline for evaluating the com
 
 ## Key Documents (Read in Order)
 
-1. project-brief.md
-2. research-question.md
-3. architecture.md
-4. data-contract.md
-5. experiment-contract.md
-6. output-contract.md
-7. coding-standards.md
-8. current-task.md
+1. technical-handover.md
+2. project-brief.md
+3. research-question.md
+4. architecture.md
+5. data-contract.md
+6. experiment-contract.md
+7. output-contract.md
+8. coding-standards.md
+9. current-task.md
 
 ## Rules
 

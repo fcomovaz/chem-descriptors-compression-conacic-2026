@@ -36,5 +36,5 @@
 - **Data Layer**: Completed (`src/data/`).
 - **Utility Layer**: Completed (`src/utils/`).
 - **Modeling Layer**: Completed (`src/modeling/`).
-- **Dimensionality Reduction Base**: Completed (`src/dimensionality_reduction/base.py`).
+- **Dimensionality Reduction Base Utilities**: Completed (`src/dimensionality_reduction/base.py`).
 - **Next Target**: Original baseline run script (`src/dimensionality_reduction/original_run.py`).

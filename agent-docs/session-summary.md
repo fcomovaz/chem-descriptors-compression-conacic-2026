@@ -1,17 +1,18 @@
 # Session Summary
 
-## Current Status
+## Handover Context
 
-- Baseline layers are implemented:
-  - Configuration management (`src/config/paths.py`, `src/config/experiment_config.py`).
-  - Preprocessing and data loading pipeline (`src/data/`).
-  - Shared utilities (`src/utils/` for logging, timing, run registry, safe IO, reproducibility).
-  - Modeling evaluation and reusable XGBoost wrappers (`src/modeling/`).
-  - Smoke tests (`tests/smoke/`).
-- Implemented dimensionality reduction base helpers (`src/dimensionality_reduction/base.py`):
-  - Standard helper functions for validating latent dimension (`n_components`), formatting representation names, calculating compression ratios/percentages, validating shapes, converting embeddings to DataFrames, and compiling JSON-serializable metadata.
-  - All metrics, model parameters, and CV setup configurations are loaded from `src/config/experiment_config.py`.
+The repository contains fully implemented configuration, data, utility, modeling, and dimensionality reduction base helper layers. Smoke tests have been established under `tests/smoke/`. A comprehensive handover documentation (`agent-docs/technical-handover.md`) is now available to help the next agent start work immediately.
 
-## Next Step
+## Current Project Status
 
-Implement the original baseline run script (`src/dimensionality_reduction/original_run.py`) to run evaluations using the uncompressed representation.
+- Config layer implemented: path managers, global hyperparameter values.
+- Data layer implemented: leakage-safe split & preprocessing logic.
+- Utility layer implemented: timing, logging, safe file writing, reproducibility.
+- Modeling layer implemented: evaluate metrics, train XGBoost regressor wrappers.
+- Dimensionality Reduction base layer implemented: dimension validations, compression helpers, name builders.
+- Documentation updated: updated `index.md`, `current-task.md`, `session-summary.md`, `architecture.md`, `decisions.md`, `review-checklist.md`, `known-issues.md` to establish next roadmap.
+
+## Next Steps
+
+The next coding agent must implement the first end-to-end baseline experiment script in `src/dimensionality_reduction/original_run.py` to train/evaluate XGBoost on preprocessed original molecular descriptors.

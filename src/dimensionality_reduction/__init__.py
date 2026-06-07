@@ -1,0 +1,23 @@
+"""
+Dimensionality reduction package containing baseline and compression methods.
+"""
+
+from src.dimensionality_reduction.base import (
+    build_dr_metadata,
+    build_representation_name,
+    embedding_to_dataframe,
+    get_compression_percentage,
+    get_compression_ratio,
+    validate_embedding_shape,
+    validate_n_components,
+)
+
+__all__ = [
+    "validate_n_components",
+    "get_compression_ratio",
+    "get_compression_percentage",
+    "build_representation_name",
+    "embedding_to_dataframe",
+    "validate_embedding_shape",
+    "build_dr_metadata",
+]

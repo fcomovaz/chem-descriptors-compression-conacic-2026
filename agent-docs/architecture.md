@@ -26,7 +26,15 @@
 
 - src/data → preprocessing and loading
 - src/dimensionality_reduction → methods
-- src/modeling → training and evaluation
 - src/utils → logging, IO, reproducibility
+- src/modeling → training and evaluation
 - outputs/ → results and artifacts
 
+## Implementation Status
+
+- **Config Layer**: Completed (`src/config/`).
+- **Data Layer**: Completed (`src/data/`).
+- **Utility Layer**: Completed (`src/utils/`).
+- **Modeling Layer**: Completed (`src/modeling/`).
+- **Dimensionality Reduction Base**: Completed (`src/dimensionality_reduction/base.py`).
+- **Next Target**: Original baseline run script (`src/dimensionality_reduction/original_run.py`).

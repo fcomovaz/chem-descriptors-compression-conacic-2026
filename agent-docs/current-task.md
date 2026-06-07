@@ -2,23 +2,21 @@
 
 ## Status
 
-Completed: Implementation of the regression evaluation and reusable XGBoost training layer (`src/modeling/`).
+Completed: Implementation of the dimensionality reduction base utilities (`src/dimensionality_reduction/base.py`).
 
 ## Completed Task Details
 
-Implemented the following modeling modules:
-- [evaluation.py](file:///d:/Publications/2025-05-CCE/code/src/modeling/evaluation.py): Metric helpers (`rmse`, `evaluate_regression`, `summarize_metrics`, `metrics_to_dataframe`).
-- [xgboost_train.py](file:///d:/Publications/2025-05-CCE/code/src/modeling/xgboost_train.py): Standard training wrappers (`create_xgboost_regressor`, `train_xgboost_regressor`, `predict_regression`, `train_predict_evaluate`).
-- [__init__.py](file:///d:/Publications/2025-05-CCE/code/src/modeling/__init__.py): Public function exports.
+Implemented the following dimensionality reduction base functions:
+- [base.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/base.py): Helper functions (`validate_n_components`, `get_compression_ratio`, `get_compression_percentage`, `build_representation_name`, `embedding_to_dataframe`, `validate_embedding_shape`, `build_dr_metadata`).
+- [__init__.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/__init__.py): Exposed all public utility functions.
 
-Experiment values, such as target endpoints, random seeds, Cross-Validation fold/repeat splits, evaluation metrics, and XGBoost training hyperparameters, are dynamically read from and controlled by [experiment_config.py](file:///d:/Publications/2025-05-CCE/code/src/config/experiment_config.py).
+All relevant experimental configurations, such as the dimensionality grid (`N_COMPONENTS_GRID`), are read from and controlled dynamically by [experiment_config.py](file:///d:/Publications/2025-05-CCE/code/src/config/experiment_config.py).
 
 ## Next Recommended Task
 
-Implement `src/dimensionality_reduction/base.py`.
+Implement `src/dimensionality_reduction/original_run.py`.
 
 ### Objectives
 
-- Create the base class or interface for dimensionality reduction techniques.
-- Ensure standard `fit`, `transform`, and `fit_transform` interfaces are established to cleanly plug in PCA, UMAP, Autoencoders, and future techniques (like SVD or VAE).
-- Support train-only fitting to avoid data leakage.
+- Create the script for generating predictions using the original uncompressed RDKit molecular descriptors as a baseline representation.
+- Ensure cross-validation split loops and XGBoost models are evaluated and stored.

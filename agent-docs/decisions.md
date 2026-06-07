@@ -38,3 +38,9 @@
 
 - XGBoost training utilities are decoupled from IO operations; they do not save artifacts (models, predictions, configs) directly. This keeps the modules reusable across different pipelines.
 - Evaluation metrics are configured globally via `src/config/experiment_config.py`. The modeling logic dynamically resolves metrics at runtime based on these configuration keys.
+
+## Dimensionality Reduction Decisions
+
+- **Utility reuse**: Method-specific dimensionality reduction scripts (e.g. PCA, UMAP, Autoencoder) must reuse common helpers defined in [base.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/base.py) to validate shapes, compute compression metrics, structure output DataFrames, and generate run names consistently.
+- **Algorithm boundaries**: [base.py](file:///d:/Publications/2025-05-CCE/code/src/dimensionality_reduction/base.py) serves strictly as a helper utilities module; it must not implement any actual dimensionality reduction algorithm logic.
+- **Original baseline**: The original baseline representation is treated logically as a "representation method" without actual dimensionality reduction. It is evaluated with the original descriptor set.

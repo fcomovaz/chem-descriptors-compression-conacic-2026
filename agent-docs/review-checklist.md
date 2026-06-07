@@ -41,17 +41,23 @@
 ## original_run.py Specific
 
 - A unique `run_id` is created via `create_run_id("original")`.
-- Logging is initialized with a run-specific log file.
-- Seeds are set before any data processing.
-- Data is loaded from raw files using `load_data`.
-- Endpoint is selected using `select_endpoint` with config values.
-- RepeatedKFold splits are generated using `split_data` with config values.
-- Preprocessing is fitted on train split only, then applied to both splits.
-- No dimensionality reduction is applied; preprocessed descriptors are used directly.
-- `train_predict_evaluate` is called and its tuple return `(model, predictions, metrics, timings)` is unpacked correctly.
-- Per-fold metrics and timings are collected into lists.
-- Metrics are aggregated using `summarize_metrics`.
-- `config.json` and `metrics.json` are saved under `outputs/runs/<run_id>/`.
-- `register_run` is called to update the global experiment registry CSV.
-- Exceptions are caught and logged with full tracebacks.
-- No experiment values (endpoint, seed, CV params, XGBoost params) are hardcoded.
+- Logging is initialized with a run-specific log file under `run_dir/run.log`.
+- Seeds are set via `set_seeds(RANDOM_SEED)` before any data processing.
+- Data is loaded using `load_raw_data()`.
+- Endpoint is selected using `select_default_endpoint_dataset()` with config values.
+- RepeatedKFold splits are generated using `iter_repeated_kfold_splits()` with config values.
+- `get_train_test_from_indices()` is used for each fold split.
+- `preprocess_and_validate_train_test_split()` is called inside the fold loop (no global fit).
+- No dimensionality reduction is applied: `X_train_repr = X_train_processed.to_numpy()`.
+- `train_predict_evaluate()` is called and its tuple `(model, predictions, metrics, timings)` is unpacked.
+- Per-fold results include: run_id, method, representation, repeat, fold, n_train, n_test,
+  n_features, n_components, compression_ratio, compression_percentage, rmse, mae, r2,
+  fit_time, predict_time, total_time.
+- `fold_metrics.csv` and `fold_metrics.json` are saved.
+- `summary_metrics.json` is saved with mean/std over metric and timing columns.
+- `register_run()` is called once after aggregation.
+- `--max-folds` CLI flag is implemented and exits the loop cleanly.
+- `--save-predictions` is implemented with per-fold CSV files.
+- `--run-name` suffix is appended to run_id if provided.
+- `if __name__ == "__main__": main()` guard is present.
+- No experiment values (endpoint, seed, CV params, XGBoost params) are hardcoded in the script.

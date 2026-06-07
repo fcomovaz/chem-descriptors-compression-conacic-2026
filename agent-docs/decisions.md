@@ -36,18 +36,27 @@
 
 ## Modeling and Evaluation Decisions
 
-- XGBoost training utilities are decoupled from IO operations; they do not save artifacts (models, predictions, configs) directly. This keeps the modules reusable across different pipelines.
-- Evaluation metrics are configured globally via `src/config/experiment_config.py`. The modeling logic dynamically resolves metrics at runtime based on these configuration keys.
+- XGBoost training utilities are decoupled from IO operations; they do not save artifacts
+  (models, predictions, configs) directly. This keeps the modules reusable across pipelines.
+- Evaluation metrics are configured globally via `src/config/experiment_config.py`.
 
 ## Dimensionality Reduction Decisions
 
-- **Utility reuse**: Method-specific dimensionality reduction scripts (e.g. PCA, UMAP, Autoencoder) must reuse common helpers defined in `src/dimensionality_reduction/base.py` to validate shapes, compute compression metrics, structure output DataFrames, and generate run names consistently.
-- **Algorithm boundaries**: `src/dimensionality_reduction/base.py` serves strictly as a helper utilities module; it must not implement any actual dimensionality reduction algorithm logic.
-- **Original baseline**: The original baseline representation is treated logically as a "representation method" without actual dimensionality reduction. It is evaluated with the full preprocessed descriptor set. It does not iterate over the dimensionality grid since no compression is applied.
+- **Utility reuse**: Method-specific DR scripts must reuse common helpers from
+  `src/dimensionality_reduction/base.py`.
+- **Algorithm boundaries**: `base.py` must not implement any actual DR algorithm logic.
+- **Original baseline**: The original baseline is treated as a representation method with no
+  compression. It uses the full preprocessed descriptor set and does not iterate the
+  dimensionality grid.
 
 ## Run Script Architecture Decisions
 
-- Each run script (e.g. `original_run.py`, `pca_run.py`) is responsible for its own output saving, logging, and registry registration.
-- Run scripts must be self-contained and executable independently.
-- The `original_run.py` script serves as the reference template for all subsequent method run scripts.
-- A comprehensive technical handover document (`agent-docs/technical-handover.md`) must be maintained as the primary onboarding reference for any new agent.
+- `original_run.py` is the **reference template** for all subsequent method run scripts
+  (pca_run.py, umap_run.py, autoencoder_run.py). Future scripts should follow the same
+  module structure: `build_<method>_run_config`, `run_single_fold`, `aggregate_fold_results`,
+  `run_<method>_baseline`, `main`.
+- Run scripts own all output saving (config.json, fold_metrics.csv, summary_metrics.json,
+  run.log) and the call to `register_run`. Modeling utilities remain artifact-free.
+- `--max-folds` CLI flag is a required feature on all run scripts to support smoke testing.
+- A comprehensive technical handover document (`agent-docs/technical-handover.md`) must be
+  maintained as the primary onboarding reference for any new agent.

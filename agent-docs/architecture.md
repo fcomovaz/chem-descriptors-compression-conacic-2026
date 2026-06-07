@@ -37,4 +37,8 @@
 - **Utility Layer**: Completed (`src/utils/`).
 - **Modeling Layer**: Completed (`src/modeling/`).
 - **Dimensionality Reduction Base Utilities**: Completed (`src/dimensionality_reduction/base.py`).
-- **Next Target**: Original baseline run script (`src/dimensionality_reduction/original_run.py`).
+- **Original Baseline Script**: Completed (`src/dimensionality_reduction/original_run.py`).
+  Serves as the reference template for all subsequent method run scripts.
+- **Next Target**: Smoke test for original_run.py (`tests/smoke/test_original_run.sh`),
+  then PCA run script (`src/dimensionality_reduction/pca_run.py`).
+

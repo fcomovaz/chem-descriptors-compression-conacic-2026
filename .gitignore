@@ -1,2 +1,31 @@
 creation.ps1
 data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python build/cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Project outputs
+outputs/
+data/processed/
+data/interim/
+data/splits/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

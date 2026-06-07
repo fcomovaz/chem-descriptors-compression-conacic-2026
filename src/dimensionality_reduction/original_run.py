@@ -117,6 +117,7 @@ def run_single_fold(
     run_id: str,
     save_predictions: bool = False,
     run_dir: Optional[Path] = None,
+    run_logger: Optional[logging.Logger] = None,
 ) -> Dict[str, Any]:
     """
     Execute one CV fold for the original descriptor baseline.
@@ -147,6 +148,9 @@ def run_single_fold(
     Dict[str, Any]
         Per-fold result dictionary.
     """
+    # fold_logger = run_logger or logger
+    logger = run_logger or logger
+
     logger.info(
         "--- Repeat %d | Fold %d ---", repeat_idx, fold_idx
     )
@@ -169,6 +173,19 @@ def run_single_fold(
             X_test_raw=X_test_raw,
         )
     )
+
+    logger.info("Processed train shape: %s", X_train_processed.shape)
+    logger.info("Processed test shape: %s", X_test_processed.shape)
+    logger.info("Selected descriptor features: %d", len(prep_artifacts.selected_feature_columns))
+    logger.info("Removed zero-variance features: %d", len(prep_artifacts.removed_zero_variance_columns))
+
+    if prep_artifacts.removed_zero_variance_columns:
+        logger.info(
+            "Removed zero-variance columns: %s",
+            prep_artifacts.removed_zero_variance_columns,
+        )
+
+
 
     n_features = X_train_processed.shape[1]
     logger.info("Processed feature dimension: %d", n_features)
@@ -377,6 +394,7 @@ def run_original_baseline(
             run_id=run_id,
             save_predictions=save_predictions,
             run_dir=run_dir,
+            run_logger=run_logger,
         )
         fold_results.append(fold_record)
         folds_completed += 1

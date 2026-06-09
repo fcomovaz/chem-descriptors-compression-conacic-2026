@@ -60,3 +60,15 @@
 - `--max-folds` CLI flag is a required feature on all run scripts to support smoke testing.
 - A comprehensive technical handover document (`agent-docs/technical-handover.md`) must be
   maintained as the primary onboarding reference for any new agent.
+
+## Dimensionality Reduction Run Template
+
+- `original_run.py` is the reference for baseline experiment structure.
+- `pca_run.py` is the reference for dimensionality-reduction experiment structure.
+- Future DR methods should reuse the PCA run pattern:
+  - leakage-safe preprocessing per fold,
+  - fit representation model on train only,
+  - transform train/test,
+  - train XGBoost,
+  - save fold-level and summary metrics,
+  - register one run after aggregation.

@@ -11,6 +11,7 @@ from src.dimensionality_reduction.base import (
     validate_embedding_shape,
     validate_n_components,
 )
+from src.dimensionality_reduction.pca_run import run_pca_experiment
 
 __all__ = [
     "validate_n_components",
@@ -20,4 +21,6 @@ __all__ = [
     "embedding_to_dataframe",
     "validate_embedding_shape",
     "build_dr_metadata",
+    "run_pca_experiment",
 ]
+

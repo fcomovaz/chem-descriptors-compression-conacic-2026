@@ -61,3 +61,16 @@
 - `--run-name` suffix is appended to run_id if provided.
 - `if __name__ == "__main__": main()` guard is present.
 - No experiment values (endpoint, seed, CV params, XGBoost params) are hardcoded in the script.
+
+## PCA Run Checklist
+
+- Uses `original_run.py` as logging/output reference.
+- Fits preprocessing on train only.
+- Fits PCA on train only.
+- Transforms test using train-fitted PCA.
+- Evaluates components from config or CLI.
+- Logs processed feature count and removed zero-variance columns.
+- Logs PCA explained variance.
+- Saves fold metrics and grouped summary metrics.
+- Registers best PCA configuration in registry.
+- Is import-safe.

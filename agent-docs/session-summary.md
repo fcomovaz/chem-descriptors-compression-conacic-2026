@@ -11,17 +11,13 @@ All foundational layers are implemented and the first end-to-end experiment scri
 - **DR base utilities**: Completed (`src/dimensionality_reduction/base.py`).
 - **Smoke tests**: Completed (`tests/smoke/`). Config, data, utils, modeling, DR base.
 - **Original baseline run script**: Completed (`src/dimensionality_reduction/original_run.py`).
-  - Implements leakage-safe Repeated K-Fold CV.
-  - Uses `preprocess_and_validate_train_test_split` inside each fold.
-  - Uses `train_predict_evaluate` from modeling layer.
-  - Saves `config.json`, `fold_metrics.csv`, `fold_metrics.json`, `summary_metrics.json`,
-    `run.log` under `outputs/runs/<run_id>/`.
-  - Registers run in `outputs/metrics/experiment_registry.csv`.
-  - Serves as the reference template for PCA, UMAP, and Autoencoder run scripts.
+- **PCA run script**: Completed (`src/dimensionality_reduction/pca_run.py`).
+  - Implements PCA dimensionality reduction experiment pipeline.
+  - Serves as the template for other DR methods.
+  - Supports quick smoke runs and CLI `--components` specification.
 
 ## Next Steps
 
-1. Create `tests/smoke/test_original_run.sh` to validate `original_run.py`
-   with `--max-folds 1`.
-2. Implement `src/dimensionality_reduction/pca_run.py` using `original_run.py`
-   as the structural template.
+1. Verify PCA run implementation using `tests/smoke/test_pca_run.sh`.
+2. Implement UMAP dimensionality reduction experiment script (`umap_run.py`).
+

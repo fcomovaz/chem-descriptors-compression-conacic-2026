@@ -16,6 +16,8 @@ The following project layers are fully implemented:
 - **Utility**: Logger instantiation, timing tracking, safe serialization/deserialization for JSON/CSV/Pickle/Joblib, reproducibility seed configuration, and a centralized experiment run registry.
 - **Modeling**: Standard regression evaluation metrics and standard XGBoost regressor training/prediction wrappers with runtime timing metadata tracking.
 - **Dimensionality Reduction Base**: Validation of latent dimensions, calculation of compression ratios and percentages, standardized representation name builders, embedding array conversion to DataFrame, shape validation, and JSON metadata generation.
+- **Original Baseline and PCA Run Scripts**: End-to-end CV pipelines implemented and verified.
+- **UMAP Run Script**: End-to-end CV pipeline utilizing UMAP compression (`umap_run.py`) implemented.
 - **Smoke Tests**: Shell scripts validating configuration, data, utilities, modeling, and DR base helper functionalities.
 
 ---
@@ -107,7 +109,8 @@ Execute the following verification tests before committing changes to ensure no 
 ---
 
 ## 8. Current Next Task
-Implement the end-to-end baseline experiment script in **`src/dimensionality_reduction/original_run.py`**.
+Verify UMAP run implementation using **`tests/smoke/test_umap_run.sh`**.
+
 
 ---
 

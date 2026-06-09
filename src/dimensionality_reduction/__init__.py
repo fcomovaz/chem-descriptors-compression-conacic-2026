@@ -12,6 +12,7 @@ from src.dimensionality_reduction.base import (
     validate_n_components,
 )
 from src.dimensionality_reduction.pca_run import run_pca_experiment
+from src.dimensionality_reduction.umap_run import run_umap_experiment
 
 __all__ = [
     "validate_n_components",
@@ -22,5 +23,7 @@ __all__ = [
     "validate_embedding_shape",
     "build_dr_metadata",
     "run_pca_experiment",
+    "run_umap_experiment",
 ]
+
 

@@ -74,3 +74,18 @@
 - Saves fold metrics and grouped summary metrics.
 - Registers best PCA configuration in registry.
 - Is import-safe.
+
+## UMAP Run Checklist
+
+- Uses `pca_run.py` as logging/output/aggregation template.
+- Fits preprocessing on train only.
+- Fits UMAP on train only.
+- Transforms test using train-fitted UMAP.
+- Evaluates components from config or CLI.
+- Logs processed feature count, zero-variance columns, and UMAP parameters (`n_neighbors`, `min_dist`, `metric`).
+- Logs and reports embedding shapes, fit, and transform timings.
+- Omit PCA-style explained variance from metrics and logging.
+- Saves fold metrics and grouped summary metrics.
+- Registers best UMAP configuration in registry.
+- Is import-safe.
+

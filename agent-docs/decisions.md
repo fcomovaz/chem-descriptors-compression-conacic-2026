@@ -64,11 +64,8 @@
 ## Dimensionality Reduction Run Template
 
 - `original_run.py` is the reference for baseline experiment structure.
-- `pca_run.py` is the reference for dimensionality-reduction experiment structure.
-- Future DR methods should reuse the PCA run pattern:
-  - leakage-safe preprocessing per fold,
-  - fit representation model on train only,
-  - transform train/test,
-  - train XGBoost,
-  - save fold-level and summary metrics,
-  - register one run after aggregation.
+- `pca_run.py` is the reference for dimensionality-reduction experiment structure and serves as the primary template.
+- `umap_run.py` follows the exact same pattern as `pca_run.py`, fitting UMAP on training folds only and transforming test data.
+- UMAP does not report or log explained variance, but instead reports parameters (`n_neighbors`, `min_dist`, `metric`) and fit/transform timings.
+- Future DR methods should reuse the PCA/UMAP run pattern.
+

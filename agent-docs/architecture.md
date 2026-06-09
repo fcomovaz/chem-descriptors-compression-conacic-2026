@@ -38,7 +38,10 @@
 - **Modeling Layer**: Completed (`src/modeling/`).
 - **Dimensionality Reduction Base Utilities**: Completed (`src/dimensionality_reduction/base.py`).
 - **Original Baseline Script**: Completed (`src/dimensionality_reduction/original_run.py`).
-  Serves as the reference template for all subsequent method run scripts.
-- **Next Target**: Smoke test for original_run.py (`tests/smoke/test_original_run.sh`),
-  then PCA run script (`src/dimensionality_reduction/pca_run.py`).
+  Serves as the reference template for baseline experiment structure.
+- **PCA Run Script**: Completed (`src/dimensionality_reduction/pca_run.py`).
+  Serves as the primary template for dimensionality-reduction method run scripts.
+- **UMAP Run Script**: Completed (`src/dimensionality_reduction/umap_run.py`).
+- **Next Target**: Smoke test for UMAP (`tests/smoke/test_umap_run.sh`).
+
 

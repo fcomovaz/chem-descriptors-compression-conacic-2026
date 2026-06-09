@@ -32,7 +32,14 @@ Friedman/Nemenyi is deferred for the conference version and should not block the
 - **predictions.csv overlap**: If `--save-predictions` is used across multiple runs, each run
   writes its own run directory; no cross-run collision is possible.
 
+## UMAP Issues
+
+- **Runtime Cost**: UMAP is computationally expensive on large datasets compared to PCA. Using `--max-folds` is highly recommended for quick testing.
+- **Reproducibility**: UMAP's reproducibility depends heavily on `random_state`.
+- **Explained Variance**: UMAP does not provide PCA-style explained variance. Metric keys and logs should omit cumulative explained variance and report neighborhood details instead.
+
 ## Environment and Git
+
 
 - **TensorFlow noise**: TensorFlow may emit verbose warnings during import. Seed utilities
   attempt to mute them, but TF is optional and not required for non-Autoencoder methods.

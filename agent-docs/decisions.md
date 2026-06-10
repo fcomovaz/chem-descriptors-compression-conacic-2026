@@ -68,4 +68,7 @@
 - `umap_run.py` follows the exact same pattern as `pca_run.py`, fitting UMAP on training folds only and transforming test data.
 - UMAP does not report or log explained variance, but instead reports parameters (`n_neighbors`, `min_dist`, `metric`) and fit/transform timings.
 - Future DR methods should reuse the PCA/UMAP run pattern.
+- Autoencoder runs use a dynamic monotonic encoder architecture and symmetric decoder based on the bottleneck size.
+- Autoencoder supports 5 types: mlp, denoising, sparse, regularized (which acts as a contractive-like alias), and residual.
+- EarlyStopping is used with validation split only on the training set to prevent leakage.
 

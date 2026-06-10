@@ -38,6 +38,12 @@ Friedman/Nemenyi is deferred for the conference version and should not block the
 - **Reproducibility**: UMAP's reproducibility depends heavily on `random_state`.
 - **Explained Variance**: UMAP does not provide PCA-style explained variance. Metric keys and logs should omit cumulative explained variance and report neighborhood details instead.
 
+## Autoencoder Issues
+
+- **TensorFlow Dependency**: Requires `tensorflow` to be installed in the execution environment.
+- **GPU Acceleration**: Will run faster on systems with GPU acceleration, but is built to fall back and run cleanly on CPU.
+- **Runtime Cost**: Training neural autoencoders per-fold across a grid of bottleneck dimensions is computationally intensive. Using `--max-folds` and smaller components/types grids is recommended for smoke testing.
+
 ## Environment and Git
 
 

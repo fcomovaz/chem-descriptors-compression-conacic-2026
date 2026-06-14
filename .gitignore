@@ -1,4 +1,6 @@
+# Others
 creation.ps1
+src/config/experiment_config.py.bak.batch_endpoints
 
 # Python cache
 __pycache__/
@@ -27,4 +29,3 @@ data/splits/
 Thumbs.db
 .vscode/
 .idea/
-

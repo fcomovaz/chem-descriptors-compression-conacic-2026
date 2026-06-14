@@ -74,8 +74,8 @@ RESTORE_CONFIG_ON_EXIT="${RESTORE_CONFIG_ON_EXIT:-1}"
 # Recommended regression endpoints across ADMET categories.
 ENDPOINTS=(
   "Absorption_Solubility_AqSolDB"
-  "Absorption_Lipophilicity_AstraZeneca"
   "Distribution_PPBR_AZ"
+  "Metabolism_CYP2D6_Veith"
   "Excretion_Clearance_Microsome_AZ"
   "Toxicity_LD50_Zhu"
 )

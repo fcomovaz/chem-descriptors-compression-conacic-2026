@@ -67,17 +67,17 @@ info "Project root: $PROJECT_ROOT"
 CONFIG_FILE="src/config/experiment_config.py"
 ENDPOINTS_FILE="data/raw/molecules_endpoints.csv"
 
-SLEEP_BETWEEN_RUNS_SECONDS="${SLEEP_BETWEEN_RUNS_SECONDS:-60}"
-SLEEP_BETWEEN_ENDPOINTS_SECONDS="${SLEEP_BETWEEN_ENDPOINTS_SECONDS:-120}"
+SLEEP_BETWEEN_RUNS_SECONDS="${SLEEP_BETWEEN_RUNS_SECONDS:-30}"
+SLEEP_BETWEEN_ENDPOINTS_SECONDS="${SLEEP_BETWEEN_ENDPOINTS_SECONDS:-30}"
 RESTORE_CONFIG_ON_EXIT="${RESTORE_CONFIG_ON_EXIT:-1}"
 
 # Recommended regression endpoints across ADMET categories.
 ENDPOINTS=(
-  "Absorption_Solubility_AqSolDB"
+  # "Absorption_Solubility_AqSolDB"
   "Distribution_PPBR_AZ"
-  "Metabolism_CYP2D6_Veith"
-  "Excretion_Clearance_Microsome_AZ"
-  "Toxicity_LD50_Zhu"
+  # "Metabolism_CYP2D6_Veith" # TODO: NOT ADD, BINARY CLASSIFICATION
+  # "Excretion_Clearance_Microsome_AZ"
+  # "Toxicity_LD50_Zhu"
 )
 
 if [[ ! -f "$CONFIG_FILE" ]]; then

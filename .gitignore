@@ -19,7 +19,11 @@ venv/
 env/
 
 # Project outputs
-outputs/
+outputs/figures/
+outputs/logs/
+outputs/models/
+outputs/runs/
+outputs/representations/
 data/processed/
 data/interim/
 data/splits/

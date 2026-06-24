@@ -1,8 +1,15 @@
-# RDKit Descriptor Compression for ADMET Prediction
+# RDKit Descriptor Compression for ADMET Regression
 
 ## Executive Summary
 
-This document summarizes the current experimental results for a study on **RDKit descriptor compression for ADMET endpoint prediction**.
+This document summarizes the corrected experimental results for a study on **RDKit descriptor compression for ADMET endpoint prediction**.
+
+The current version uses only **regression endpoints** from `results2.txt`. The corrected endpoint set includes four ADMET processes:
+
+- **Absorption**
+- **Distribution**
+- **Excretion**
+- **Toxicity**
 
 The experimental phase is considered **complete for the conference-paper version**. The next phase is to:
 
@@ -12,11 +19,11 @@ The experimental phase is considered **complete for the conference-paper version
 - formulate hypotheses and discussion,
 - document limitations and future work.
 
-The main result is not that dimensionality reduction improves absolute predictive performance. The original RDKit descriptor baseline usually remains strongest. Instead, the study shows that several compressed representations preserve a large fraction of predictive performance while reducing dimensionality.
+The main result is not that dimensionality reduction improves absolute predictive performance. The original RDKit descriptor baseline usually remains strongest. Instead, the study shows that several compressed representations preserve a large fraction of predictive performance while reducing descriptor dimensionality.
 
 **Main conclusion:**
 
-> Linear methods, especially **TruncatedSVD**, are strong and reliable baselines for compressing RDKit descriptors. **Denoising autoencoders** are competitive and win in some noisier endpoints. **UMAP** consistently underperforms as a downstream predictive representation in this setup.
+> Linear methods, especially **TruncatedSVD**, are strong and reliable baselines for compressing RDKit descriptors. **Denoising autoencoders** are competitive and win in selected noisier endpoints. **UMAP** consistently underperforms as a downstream predictive representation in this setup.
 
 ---
 
@@ -31,14 +38,15 @@ The project studies the trade-off between:
 
 The central question is:
 
-> How much predictive signal is preserved when RDKit descriptors are compressed using linear, nonlinear, and neural dimensionality reduction methods across representative ADMET endpoints?
+> How much predictive signal is preserved when RDKit descriptors are compressed using linear, nonlinear, and neural dimensionality reduction methods across representative ADMET regression endpoints?
 
 Secondary questions:
 
 1. Are simple linear methods such as PCA and SVD still competitive?
 2. Do autoencoders provide meaningful advantages over linear compression?
-3. Does UMAP preserve useful predictive information for downstream prediction?
+3. Does UMAP preserve useful predictive information for downstream regression?
 4. Does the best compression method depend on the ADMET process?
+5. What compression range offers a practical balance between lower dimensionality and controlled performance degradation?
 
 ---
 
@@ -56,11 +64,12 @@ Secondary questions:
   - Sparse autoencoder.
   - Residual autoencoder.
   - Regularized autoencoder.
-- One representative endpoint for each ADMET category.
+- Corrected regression-only endpoint set.
 - Repeated cross-validation experiments.
 - Summary metrics collection.
 - Endpoint quality utility.
 - Final aggregated results table.
+- Updated README aligned with `results2.txt`.
 
 ### Remaining Work
 
@@ -77,7 +86,7 @@ Secondary questions:
 
 ### Input Representation
 
-The input features are precomputed RDKit molecular descriptors.
+The input features are precomputed **RDKit molecular descriptors**.
 
 Descriptor extraction was assumed stable and complete. Therefore, the present study focuses on endpoint selection, dimensionality reduction, and downstream predictive performance.
 
@@ -87,7 +96,7 @@ All representations were evaluated with the same downstream model:
 
 - **XGBoost regression**
 
-This design isolates the effect of the representation/compression method.
+This design isolates the effect of the representation/compression method. Since the downstream model is fixed, performance differences are interpreted primarily as differences in how much task-relevant signal each representation preserves.
 
 ### Cross-Validation
 
@@ -95,6 +104,13 @@ This design isolates the effect of the representation/compression method.
 - CV repeats: **2**
 - Total folds: **8**
 - Random seed: **42**
+
+### Autoencoder Training Setup
+
+- Epochs: **50**
+- Batch size: **256**
+- Early stopping patience: **5**
+- Learning rate: **0.001**
 
 ### Metrics
 
@@ -112,28 +128,23 @@ Additional method-specific metrics were also preserved:
 - Autoencoder reconstruction loss.
 - Autoencoder validation loss.
 - Runtime metrics.
+- RMSE increase relative to the original baseline.
+- R² retained relative to the original baseline.
 
 ---
 
 ## Evaluated ADMET Endpoints
 
-The final experiment includes one endpoint for each ADMET process:
+The corrected experiment includes the following regression endpoints:
 
 | ADMET | Endpoint |
 |---|---|
 | Absorption | Absorption_Solubility_AqSolDB |
-| Distribution | Distribution_BBB_Martins |
+| Distribution | Distribution_PPBR_AZ |
 | Excretion | Excretion_Clearance_Microsome_AZ |
-| Metabolism | Metabolism_CYP2D6_Veith |
 | Toxicity | Toxicity_LD50_Zhu |
 
-This gives the study complete **A-D-M-E-T** coverage:
-
-- A: Absorption
-- D: Distribution
-- M: Metabolism
-- E: Excretion
-- T: Toxicity
+This corrected version should be described as **A-D-E-T coverage**, not full A-D-M-E-T coverage, because the corrected result file does not include a metabolism endpoint.
 
 ---
 
@@ -163,15 +174,14 @@ Evaluated component/latent dimensions:
 
 ## Original Baseline Results
 
-The original descriptor baseline usually obtains the best absolute predictive performance.
+The original descriptor baseline obtains the best absolute predictive performance for the corrected endpoints.
 
-| ADMET | Endpoint | RMSE mean | RMSE std | MAE mean | MAE std | R² mean | R² std |
-|---|---|---|---|---|---|---|---|
-| Absorption | Absorption_Solubility_AqSolDB | 0.8617 | 0.0217 | 0.5925 | 0.0093 | 0.8630 | 0.0107 |
-| Distribution | Distribution_BBB_Martins | 0.2793 | 0.0122 | 0.1597 | 0.0077 | 0.5576 | 0.0329 |
-| Excretion | Excretion_Clearance_Microsome_AZ | 38.1290 | 2.2775 | 26.3271 | 1.3240 | 0.2729 | 0.0632 |
-| Metabolism | Metabolism_CYP2D6_Veith | 0.3130 | 0.0039 | 0.2065 | 0.0031 | 0.3712 | 0.0136 |
-| Toxicity | Toxicity_LD50_Zhu | 0.5909 | 0.0149 | 0.4344 | 0.0087 | 0.6199 | 0.0136 |
+| ADMET        | Endpoint                         |   RMSE mean |   RMSE std |   MAE mean |   MAE std |   R² mean |   R² std |
+|:-------------|:---------------------------------|------------:|-----------:|-----------:|----------:|----------:|---------:|
+| Absorption   | Absorption_Solubility_AqSolDB    |      0.8617 |     0.0217 |     0.5925 |    0.0093 |    0.863  |   0.0107 |
+| Distribution | Distribution_PPBR_AZ             |     12.4462 |     0.6366 |     7.8925 |    0.2443 |    0.4395 |   0.0403 |
+| Excretion    | Excretion_Clearance_Microsome_AZ |     38.129  |     2.2775 |    26.3271 |    1.324  |    0.2729 |   0.0632 |
+| Toxicity     | Toxicity_LD50_Zhu                |      0.5909 |     0.0149 |     0.4344 |    0.0087 |    0.6199 |   0.0136 |
 
 ---
 
@@ -179,13 +189,19 @@ The original descriptor baseline usually obtains the best absolute predictive pe
 
 The table below reports the best compressed configuration for each endpoint, selected by lowest RMSE.
 
-| ADMET | Endpoint | Best compressed method | AE type | Components | RMSE | ΔRMSE % | MAE | ΔMAE % | R² | R² retained % |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Absorption | Absorption_Solubility_AqSolDB | svd | — | 128.0000 | 0.9334 | 8.3129 | 0.6591 | 11.2479 | 0.8394 | 97.2645 |
-| Distribution | Distribution_BBB_Martins | svd | — | 64.0000 | 0.2861 | 2.4251 | 0.1724 | 7.9737 | 0.5366 | 96.2213 |
-| Excretion | Excretion_Clearance_Microsome_AZ | autoencoder_denoising | denoising | 128.0000 | 39.3454 | 3.1901 | 27.6797 | 5.1379 | 0.2273 | 83.3158 |
-| Metabolism | Metabolism_CYP2D6_Veith | autoencoder_mlp | mlp | 128.0000 | 0.3246 | 3.6830 | 0.2198 | 6.4208 | 0.3240 | 87.3028 |
-| Toxicity | Toxicity_LD50_Zhu | autoencoder_denoising | denoising | 128.0000 | 0.6337 | 7.2336 | 0.4632 | 6.6236 | 0.5630 | 90.8265 |
+| ADMET        | Endpoint                         | Best compressed method   | AE type   |   Components |    RMSE |   ΔRMSE % |     MAE |   ΔMAE % |     R² |   R² retained % |
+|:-------------|:---------------------------------|:-------------------------|:----------|-------------:|--------:|----------:|--------:|---------:|-------:|----------------:|
+| Absorption   | Absorption_Solubility_AqSolDB    | svd                      | —         |          128 |  0.9334 |    8.3129 |  0.6591 |  11.2479 | 0.8394 |         97.2645 |
+| Distribution | Distribution_PPBR_AZ             | svd                      | —         |           32 | 13.0214 |    4.6216 |  8.3057 |   5.2355 | 0.3871 |         88.0888 |
+| Excretion    | Excretion_Clearance_Microsome_AZ | autoencoder_denoising    | denoising |          128 | 39.3454 |    3.1901 | 27.6797 |   5.1379 | 0.2273 |         83.3158 |
+| Toxicity     | Toxicity_LD50_Zhu                | autoencoder_denoising    | denoising |          128 |  0.6337 |    7.2336 |  0.4632 |   6.6236 | 0.563  |         90.8265 |
+
+Quick summary:
+
+- **Absorption** (`Absorption_Solubility_AqSolDB`): `svd`, k=128, RMSE=0.9334, R² retained=97.2645%.
+- **Distribution** (`Distribution_PPBR_AZ`): `svd`, k=32, RMSE=13.0214, R² retained=88.0888%.
+- **Excretion** (`Excretion_Clearance_Microsome_AZ`): `autoencoder_denoising`, k=128, RMSE=39.3454, R² retained=83.3158%.
+- **Toxicity** (`Toxicity_LD50_Zhu`): `autoencoder_denoising`, k=128, RMSE=0.6337, R² retained=90.8265%.
 
 ---
 
@@ -193,40 +209,37 @@ The table below reports the best compressed configuration for each endpoint, sel
 
 This table is useful for checking whether the winning method is clearly better or if multiple methods are effectively tied.
 
-| ADMET | Endpoint | Method | AE type | Components | RMSE | ΔRMSE % | R² | R² retained % |
-|---|---|---|---|---|---|---|---|---|
-| Absorption | Absorption_Solubility_AqSolDB | svd | — | 128.0000 | 0.9334 | 8.3129 | 0.8394 | 97.2645 |
-| Absorption | Absorption_Solubility_AqSolDB | pca | — | 128.0000 | 0.9352 | 8.5289 | 0.8388 | 97.1930 |
-| Absorption | Absorption_Solubility_AqSolDB | svd | — | 64.0000 | 0.9504 | 10.2910 | 0.8335 | 96.5839 |
-| Distribution | Distribution_BBB_Martins | svd | — | 64.0000 | 0.2861 | 2.4251 | 0.5366 | 96.2213 |
-| Distribution | Distribution_BBB_Martins | autoencoder_denoising | denoising | 128.0000 | 0.2863 | 2.4925 | 0.5361 | 96.1348 |
-| Distribution | Distribution_BBB_Martins | autoencoder_regularized | regularized | 64.0000 | 0.2864 | 2.5381 | 0.5356 | 96.0446 |
-| Excretion | Excretion_Clearance_Microsome_AZ | autoencoder_denoising | denoising | 128.0000 | 39.3454 | 3.1901 | 0.2273 | 83.3158 |
-| Excretion | Excretion_Clearance_Microsome_AZ | autoencoder_sparse | sparse | 128.0000 | 39.8931 | 4.6268 | 0.2055 | 75.3123 |
-| Excretion | Excretion_Clearance_Microsome_AZ | autoencoder_denoising | denoising | 64.0000 | 39.9897 | 4.8800 | 0.2015 | 73.8587 |
-| Metabolism | Metabolism_CYP2D6_Veith | autoencoder_mlp | mlp | 128.0000 | 0.3246 | 3.6830 | 0.3240 | 87.3028 |
-| Metabolism | Metabolism_CYP2D6_Veith | autoencoder_residual | residual | 128.0000 | 0.3246 | 3.6830 | 0.3240 | 87.3028 |
-| Metabolism | Metabolism_CYP2D6_Veith | autoencoder_regularized | regularized | 128.0000 | 0.3246 | 3.6830 | 0.3240 | 87.3028 |
-| Toxicity | Toxicity_LD50_Zhu | autoencoder_denoising | denoising | 128.0000 | 0.6337 | 7.2336 | 0.5630 | 90.8265 |
-| Toxicity | Toxicity_LD50_Zhu | pca | — | 128.0000 | 0.6374 | 7.8683 | 0.5578 | 89.9829 |
-| Toxicity | Toxicity_LD50_Zhu | svd | — | 128.0000 | 0.6376 | 7.9076 | 0.5575 | 89.9248 |
+| ADMET        | Endpoint                         | Method                | AE type   |   Components |    RMSE |   ΔRMSE % |     R² |   R² retained % |
+|:-------------|:---------------------------------|:----------------------|:----------|-------------:|--------:|----------:|-------:|----------------:|
+| Absorption   | Absorption_Solubility_AqSolDB    | svd                   | —         |          128 |  0.9334 |    8.3129 | 0.8394 |         97.2645 |
+| Absorption   | Absorption_Solubility_AqSolDB    | pca                   | —         |          128 |  0.9352 |    8.5289 | 0.8388 |         97.193  |
+| Absorption   | Absorption_Solubility_AqSolDB    | svd                   | —         |           64 |  0.9504 |   10.291  | 0.8335 |         96.5839 |
+| Distribution | Distribution_PPBR_AZ             | svd                   | —         |           32 | 13.0214 |    4.6216 | 0.3871 |         88.0888 |
+| Distribution | Distribution_PPBR_AZ             | autoencoder_denoising | denoising |          128 | 13.0666 |    4.9846 | 0.383  |         87.1427 |
+| Distribution | Distribution_PPBR_AZ             | pca                   | —         |           64 | 13.0846 |    5.1289 | 0.3813 |         86.7602 |
+| Excretion    | Excretion_Clearance_Microsome_AZ | autoencoder_denoising | denoising |          128 | 39.3454 |    3.1901 | 0.2273 |         83.3158 |
+| Excretion    | Excretion_Clearance_Microsome_AZ | autoencoder_sparse    | sparse    |          128 | 39.8931 |    4.6268 | 0.2055 |         75.3123 |
+| Excretion    | Excretion_Clearance_Microsome_AZ | autoencoder_denoising | denoising |           64 | 39.9897 |    4.88   | 0.2015 |         73.8587 |
+| Toxicity     | Toxicity_LD50_Zhu                | autoencoder_denoising | denoising |          128 |  0.6337 |    7.2336 | 0.563  |         90.8265 |
+| Toxicity     | Toxicity_LD50_Zhu                | pca                   | —         |          128 |  0.6374 |    7.8683 | 0.5578 |         89.9829 |
+| Toxicity     | Toxicity_LD50_Zhu                | svd                   | —         |          128 |  0.6376 |    7.9076 | 0.5575 |         89.9248 |
 
 ---
 
 ## Method-Level Summary
 
-For each method, the best component size per endpoint was selected first. The table below then summarizes average behavior across endpoints.
+For each method, the best component size per endpoint was selected first. The table below then summarizes average behavior across the corrected endpoints.
 
-| Method | Avg ΔRMSE % | Median ΔRMSE % | Avg R² retained % | Avg best components | Avg total time | Endpoint wins |
-|---|---|---|---|---|---|---|
-| svd | 5.5488 | 5.1585 | 88.3099 | 96.0000 | 2.8102 | 2 |
-| autoencoder_denoising | 5.6761 | 3.8618 | 90.6135 | 128.0000 | 3.4821 | 2 |
-| pca | 5.6822 | 4.9825 | 88.1987 | 128.0000 | 3.4698 | 0 |
-| autoencoder_regularized | 6.3468 | 5.4899 | 87.8592 | 115.2000 | 3.3181 | 0 |
-| autoencoder_residual | 6.4353 | 5.4899 | 87.7042 | 115.2000 | 3.7846 | 0 |
-| autoencoder_mlp | 6.4510 | 5.4899 | 87.6588 | 128.0000 | 3.5018 | 1 |
-| autoencoder_sparse | 7.3833 | 4.6268 | 87.7124 | 128.0000 | 4.8765 | 0 |
-| umap | 23.5856 | 15.3308 | 57.6931 | 70.4000 | 1.9622 | 0 |
+| Method                  |   Avg ΔRMSE % |   Median ΔRMSE % |   Avg R² retained % |   Avg best components |   Avg total time |   Endpoint wins |
+|:------------------------|--------------:|-----------------:|--------------------:|----------------------:|-----------------:|----------------:|
+| svd                     |        6.5002 |           6.5331 |             86.7553 |                    80 |           2.4988 |               2 |
+| autoencoder_denoising   |        6.7527 |           6.1091 |             89.35   |                   128 |           3.7153 |               2 |
+| pca                     |        6.6272 |           6.4986 |             86.4811 |                   112 |           3.2018 |               0 |
+| autoencoder_mlp         |        7.7386 |           6.7666 |             85.4827 |                   128 |           3.7465 |               0 |
+| autoencoder_residual    |        7.7386 |           6.7666 |             85.4827 |                   128 |           3.7516 |               0 |
+| autoencoder_regularized |        7.7386 |           6.7666 |             85.4827 |                   128 |           3.9205 |               0 |
+| autoencoder_sparse      |        8.7221 |           7.3611 |             85.7567 |                   128 |           5.3715 |               0 |
+| umap                    |       29.1369 |          23.9193 |             46.4792 |                    56 |           1.9009 |               0 |
 
 ---
 
@@ -245,7 +258,7 @@ PCA and especially TruncatedSVD perform consistently well.
 SVD wins for:
 
 - Absorption: `Absorption_Solubility_AqSolDB`
-- Distribution: `Distribution_BBB_Martins`
+- Distribution: `Distribution_PPBR_AZ`
 
 This suggests that a meaningful portion of useful RDKit descriptor information lies in a linearly compressible subspace.
 
@@ -256,19 +269,19 @@ Denoising autoencoders win for:
 - Excretion: `Excretion_Clearance_Microsome_AZ`
 - Toxicity: `Toxicity_LD50_Zhu`
 
-This suggests that denoising objectives may help in noisier or more difficult endpoints.
+This supports the hypothesis that denoising objectives may help in noisier or more difficult endpoints.
 
 ### 4. UMAP underperforms for downstream prediction
 
-UMAP does not win in any endpoint and shows the largest average degradation.
+UMAP does not win in any corrected endpoint and shows the largest average degradation.
 
-A likely interpretation is that UMAP preserves local manifold structure, but this structure is not necessarily aligned with the information required for downstream ADMET prediction using XGBoost.
+A likely interpretation is that UMAP preserves local manifold structure, but this structure is not necessarily aligned with the information required for downstream ADMET regression using XGBoost.
 
 UMAP may still be useful for visualization or exploratory analysis, but it is not the strongest predictive compression method in this setup.
 
-### 5. The best latent dimension is usually high
+### 5. The best latent dimension is usually moderate to high
 
-The best compressed models often use 64 or 128 components.
+The best compressed models often use **32, 64, or 128 components**.
 
 This indicates that very aggressive compression, such as 2 to 16 dimensions, often removes too much predictive information.
 
@@ -280,62 +293,66 @@ This indicates that very aggressive compression, such as 2 to 16 dimensions, oft
 
 Endpoint: `Absorption_Solubility_AqSolDB`
 
-Best compressed method: **SVD with 128 components**.
-
-Interpretation:
-
-- Linear compression preserves most predictive signal.
-- SVD and PCA are very close.
-- UMAP performs substantially worse.
-- Autoencoders are competitive but do not beat SVD/PCA for this endpoint.
+- Best compressed method: **TruncatedSVD with 128 components**.
+- Linear compression preserves most of the predictive signal.
+- SVD and PCA are nearly tied, which supports the idea that much of the relevant descriptor signal is linearly compressible.
+- Autoencoders are competitive, especially at 128 components, but they do not outperform SVD/PCA for this endpoint.
+- UMAP performs substantially worse as a downstream predictive representation.
 
 ### Distribution
 
-Endpoint: `Distribution_BBB_Martins`
+Endpoint: `Distribution_PPBR_AZ`
 
-Best compressed method: **SVD with 64 components**.
-
-Interpretation:
-
-- This is one of the strongest compression results.
-- SVD retains most of the baseline R² with only a small RMSE increase.
-- Several methods are close, but SVD is the best compressed method by RMSE.
-
-### Metabolism
-
-Endpoint: `Metabolism_CYP2D6_Veith`
-
-Best compressed method: **MLP autoencoder with 128 components**.
-
-Interpretation:
-
-- Autoencoder variants are highly competitive.
-- MLP, residual, and regularized autoencoders are effectively tied at the best component size.
-- PCA/SVD are also close, so the win is not a large margin.
+- Best compressed method: **TruncatedSVD with 32 components**.
+- This is the strongest moderate-compression result in the corrected endpoint set.
+- SVD achieves the best RMSE while using far fewer components than the 128-component configurations.
+- PCA and several autoencoders remain close, suggesting multiple representations preserve useful signal.
+- UMAP again underperforms relative to the strongest alternatives.
 
 ### Excretion
 
 Endpoint: `Excretion_Clearance_Microsome_AZ`
 
-Best compressed method: **Denoising autoencoder with 128 components**.
-
-Interpretation:
-
-- This endpoint is difficult; the original R² is already low.
-- Denoising AE gives the best compressed result.
-- This supports the hypothesis that denoising objectives can help with noisier endpoints.
+- Best compressed method: **Denoising autoencoder with 128 components**.
+- This endpoint is difficult because the original baseline R² is already low.
+- The denoising AE gives the lowest compressed RMSE.
+- This supports the hypothesis that denoising objectives can help when the endpoint is noisy or weakly represented by the descriptors.
+- PCA/SVD are still competitive but do not beat the denoising AE by RMSE.
 
 ### Toxicity
 
 Endpoint: `Toxicity_LD50_Zhu`
 
-Best compressed method: **Denoising autoencoder with 128 components**.
+- Best compressed method: **Denoising autoencoder with 128 components**.
+- The degradation relative to the original baseline is moderate.
+- PCA and SVD are close to the denoising AE, so the neural advantage should be interpreted carefully.
+- This remains a useful positive result for neural compression because the best autoencoder preserves over 90% of the baseline R².
+- UMAP does not provide a competitive predictive embedding.
 
-Interpretation:
 
-- Denoising AE outperforms PCA/SVD among compressed models.
-- Performance degradation relative to the original baseline is moderate.
-- This is a useful positive result for neural compression.
+---
+
+## Strict Acceptability Summary
+
+A strict rule was used to determine whether a compressed representation remained close enough to the original baseline.
+
+| Method                  |   Strict OK configs |   Not strict configs |
+|:------------------------|--------------------:|---------------------:|
+| original                |                   4 |                    0 |
+| pca                     |                  11 |                   17 |
+| svd                     |                  11 |                   17 |
+| umap                    |                   0 |                   28 |
+| autoencoder_mlp         |                   7 |                   21 |
+| autoencoder_denoising   |                   6 |                   22 |
+| autoencoder_sparse      |                   5 |                   23 |
+| autoencoder_residual    |                   7 |                   21 |
+| autoencoder_regularized |                   5 |                   23 |
+
+Important interpretation:
+
+- **UMAP has zero strict-acceptable configurations** in the corrected file.
+- **PCA and SVD** produce the strongest classical compression baselines.
+- **Autoencoders** become more competitive at larger latent dimensions, especially the denoising autoencoder.
 
 ---
 
@@ -347,7 +364,7 @@ Avoid claiming:
 
 Instead, frame the paper as:
 
-> A systematic evaluation of the compression-performance trade-off of RDKit molecular descriptors across representative ADMET endpoints.
+> A systematic evaluation of the compression-performance trade-off of RDKit molecular descriptors across representative ADMET regression endpoints.
 
 Recommended claim:
 
@@ -363,7 +380,7 @@ RDKit descriptors contain substantial redundancy, allowing PCA and SVD to preser
 
 ### Hypothesis 2
 
-Nonlinear manifold learning with UMAP does not necessarily preserve task-relevant information for downstream ADMET prediction.
+Nonlinear manifold learning with UMAP does not necessarily preserve task-relevant information for downstream ADMET regression.
 
 ### Hypothesis 3
 
@@ -379,13 +396,11 @@ The best dimensionality reduction method depends on the ADMET endpoint, but line
 
 ### Unified regression protocol
 
-Some endpoints, especially BBB and CYP-related endpoints, are often treated as classification tasks in benchmark settings.
-
-This project uses a unified regression-based downstream protocol for all endpoints in order to isolate representation compression effects.
+This project uses a unified regression-based downstream protocol for all corrected endpoints in order to isolate representation compression effects.
 
 Suggested wording:
 
-> Although some ADMET endpoints are commonly formulated as classification tasks, this study evaluates all endpoints under a unified regression-based downstream protocol to focus on representation compression behavior.
+> This study evaluates all corrected endpoints under a unified regression-based downstream protocol to focus on representation compression behavior.
 
 ### Original descriptors remain strongest
 
@@ -404,6 +419,10 @@ For the paper, the most important autoencoder variants are likely:
 - Sparse AE
 
 Residual and regularized AEs can be reported as exploratory variants if space allows.
+
+### Corrected endpoint scope
+
+The corrected result file contains four endpoints. The paper should not describe this corrected version as full A-D-M-E-T coverage unless a metabolism endpoint is added back later.
 
 ---
 
@@ -499,11 +518,25 @@ Columns:
 - number of endpoint wins
 - average best number of components
 
+### Table 4 — Top 3 Configurations per Endpoint
+
+Columns:
+
+- endpoint
+- method
+- autoencoder type, if applicable
+- number of components
+- RMSE
+- MAE
+- R²
+- RMSE increase percentage
+- R² retained percentage
+
 ---
 
 ## Suggested Abstract Draft
 
-This study evaluates the compression-performance trade-off of RDKit molecular descriptors across representative ADMET endpoints. We compare original descriptors against PCA, TruncatedSVD, UMAP, and several autoencoder variants under a leakage-free repeated cross-validation protocol using XGBoost as a common downstream regressor. Results show that the full descriptor space generally achieves the strongest predictive performance, but compressed representations can preserve a substantial fraction of the predictive signal. TruncatedSVD and PCA are strong linear baselines, particularly for absorption and distribution endpoints, while denoising autoencoders are competitive in excretion and toxicity endpoints. UMAP shows the largest degradation, suggesting that manifold-preserving embeddings may not be optimal for downstream descriptor-based ADMET prediction. Overall, the findings indicate that compact descriptor representations can provide useful compression with controlled performance loss.
+This study evaluates the compression-performance trade-off of RDKit molecular descriptors across representative ADMET regression endpoints. We compare original descriptors against PCA, TruncatedSVD, UMAP, and several autoencoder variants under a repeated cross-validation protocol using XGBoost as a common downstream regressor. Results show that the full descriptor space generally achieves the strongest predictive performance, but compressed representations can preserve a substantial fraction of the predictive signal. TruncatedSVD and PCA are strong linear baselines, particularly for absorption and distribution endpoints, while denoising autoencoders are competitive in excretion and toxicity endpoints. UMAP shows the largest degradation, suggesting that manifold-preserving embeddings may not be optimal for downstream descriptor-based ADMET regression. Overall, the findings indicate that compact descriptor representations can provide useful compression with controlled performance loss.
 
 ---
 
@@ -520,22 +553,23 @@ The next phase is paper preparation:
 5. Discuss hypotheses and limitations.
 6. Prepare the conference submission.
 
-No additional large-scale experiments are required for the current conference paper unless collaborators or reviewers request them.
+No additional large-scale experiments are required for the current conference paper unless reviewers request them.
 
 Future extended work may include:
 
-- Classification-specific evaluation for BBB and CYP endpoints.
+- Adding a metabolism endpoint to recover full A-D-M-E-T coverage.
 - Hyperparameter optimization for UMAP and autoencoders.
 - Scaffold split validation.
 - Spearman correlation for pharmacokinetic endpoints.
 - SHAP or feature importance analysis.
 - Supervised dimensionality reduction methods.
+- Task-specific evaluation protocols if future endpoints require different formulations.
 
 ---
 
 ## Practical Files to Review
 
-Collaborators should review:
+Primary metric files:
 
 ```text
 outputs/metrics/summary_metrics_long.csv
@@ -556,4 +590,46 @@ src/utils/collect_summary_metrics.py
 src/utils/endpoint_quality.py
 ```
 
+Recommended output folders:
 
+```text
+outputs/runs/
+outputs/metrics/
+outputs/figures/
+outputs/reports/
+outputs/representations/
+outputs/models/
+outputs/logs/
+```
+
+---
+
+## Repository Structure
+
+Suggested structure:
+
+```text
+.
+├── data/
+│   ├── raw/
+│   └── processed/
+├── outputs/
+│   ├── runs/
+│   ├── metrics/
+│   ├── figures/
+│   ├── logs/
+│   ├── reports/
+│   ├── representations/
+│   └── models/
+├── src/
+│   ├── config/
+│   ├── data/
+│   ├── dimensionality_reduction/
+│   ├── modeling/
+│   ├── utils/
+│   └── visualization/
+├── tests/
+│   └── smoke/
+├── results2.txt
+└── README.md
+```
